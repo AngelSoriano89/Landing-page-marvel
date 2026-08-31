@@ -9,8 +9,8 @@ load_dotenv()
 
 app = Flask(__name__, template_folder='templates')
 
-MARVEL_PUBLIC_KEY = os.getenv("MARVEL_PUBLIC_KEY")
-MARVEL_PRIVATE_KEY = os.getenv("MARVEL_PRIVATE_KEY")
+MARVEL_PUBLIC_KEY = os.getenv("MARVEL_PUBLIC_KEY", "")
+MARVEL_PRIVATE_KEY = os.getenv("MARVEL_PRIVATE_KEY", "")
 
 cache = {"data": None, "timestamp": 0}
 CACHE_DURATION = 3600  # 1 hora
@@ -53,5 +53,6 @@ def home():
     return render_template('index.html')
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.getenv("PORT", "5000"))
+    app.run(host="0.0.0.0", port=port, debug=False)
 
