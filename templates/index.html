@@ -1,28 +1,44 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../static/CSS/index.css">
-    <title>Landing Marvel</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explora personajes, historias y universos del archivo Marvel.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='CSS/index.css') }}">
+  <title>Marvel Archive — Personajes</title>
 </head>
 <body>
-    <header>
-        <h1>Welcome to Landing Marvel</h1>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Marvel Archive, inicio"><span class="brand-mark">M</span><span>MARVEL <em>ARCHIVE</em></span></a>
+      <nav aria-label="Navegación principal"><a class="active" href="#characters">Personajes</a><a href="#about">El archivo</a></nav>
+      <a class="header-link" href="https://www.marvel.com/" target="_blank" rel="noreferrer">Marvel.com <span aria-hidden="true">↗</span></a>
     </header>
-<main> 
 
-  <ul class='slider'></ul>
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy"><p class="eyebrow"><span></span> Base de datos oficial no oficial</p><h1 id="hero-title">Descubre el<br><strong>universo Marvel.</strong></h1><p class="hero-text">Explora héroes, villanos y leyendas a través de sus historias, apariciones y conexiones.</p><a class="scroll-cue" href="#characters">Explorar archivo <span aria-hidden="true">↓</span></a></div>
+        <div class="hero-note" aria-hidden="true"><span>ARCHIVE</span><span>VOL. 01</span><span>EST. 1961</span></div>
+      </section>
 
-  <nav class='nav'>
-    <ion-icon class='btn prev' name="arrow-back-outline"></ion-icon>
-    <ion-icon class='btn next' name="arrow-forward-outline"></ion-icon>
-  </nav>
-</main>
+      <section class="archive" id="characters" aria-labelledby="archive-title">
+        <div class="section-heading"><div><p class="eyebrow"><span></span> Índice de personajes</p><h2 id="archive-title">El archivo</h2></div><p class="section-intro">Una colección viva de personajes que han definido generaciones.</p></div>
+        <div class="toolbar"><label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Buscar personaje..." autocomplete="off"><kbd>/</kbd></label><div class="results-meta"><span id="results-count">Cargando archivo...</span><button id="reset-search" class="text-button" type="button" hidden>Limpiar búsqueda</button></div></div>
+        <div id="status" class="status" role="status" aria-live="polite"><span class="loader"></span> Consultando el archivo...</div>
+        <ul id="character-grid" class="character-grid" aria-label="Personajes Marvel"></ul>
+      </section>
+    </main>
 
-<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
-<script src="../static/JS/index.js"></script>
+    <footer id="about"><span>MARVEL ARCHIVE</span><span>Datos proporcionados por Marvel API</span><span>Una exploración independiente</span></footer>
+  </div>
+
+  <dialog id="character-dialog" class="character-dialog" aria-labelledby="dialog-title">
+    <button id="close-dialog" class="close-dialog" type="button" aria-label="Cerrar detalle">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+  <script src="{{ url_for('static', filename='JS/index.js') }}"></script>
 </body>
 </html>
-
